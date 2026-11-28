@@ -13,6 +13,7 @@ const AddressSchema = z.object({
   city: z.string().min(1),
   country: z.string().min(1),
   zip: z.string().min(1),
+  countryCode: z.string().length(2),
 });
 
 const ContactInfoSchema = z.object({

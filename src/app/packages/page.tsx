@@ -9,7 +9,6 @@ import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Button } from "@/components/ui/Button";
 import { AnimateIn } from "@/components/ui/AnimateIn";
 import { CtaSection } from "@/components/sections/CtaSection";
-import StructuredData from "@/components/StructuredData";
 import {
   cardChrome,
   cardDescriptionClass,
@@ -54,7 +53,6 @@ export default function PackagesPage() {
 
   return (
     <main className="min-h-screen">
-      <StructuredData page="packages" />
       <AnimateIn delay={0}>
         <section className="py-24 bg-gradient-to-br from-primary to-[#0F2440] text-white">
           <div className={PAGE_CONTAINER_X}>

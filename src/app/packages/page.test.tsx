@@ -245,5 +245,9 @@ describe("Packages page", () => {
       unmount();
     }
   });
-});
 
+  it("renders no JSON-LD", () => {
+    render(<PackagesPage />);
+    expect(document.querySelector('script[type="application/ld+json"]')).toBeNull();
+  });
+});

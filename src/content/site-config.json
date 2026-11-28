@@ -9,15 +9,11 @@
       "street": "Kragujevacka 54 (37/5)",
       "city": "Novi Pazar",
       "country": "Serbia",
-      "zip": "36300"
+      "zip": "36300",
+      "countryCode": "RS"
     }
   },
-  "social": {
-    "linkedin": "https://www.linkedin.com/company/virtuall-np",
-    "x": "https://x.com/virtuall_np"
-  },
-  "logoUrl": "/opengraph-image",
-  "openingHours": "Mo-Fr 09:00-17:00",
+  "social": {},
   "seo": {
     "title": "VirtuALL NP | Content, Research & AI Humanization",
     "description": "VirtuALL NP delivers bespoke content, rigorous research, AI humanization, and LLM-optimized writing for brands that care about clarity and credibility.",

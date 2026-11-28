@@ -21,6 +21,7 @@ describe("@/types exports", () => {
       city: "Novi Sad",
       country: "RS",
       zip: "21000",
+      countryCode: "RS",
     };
 
     const contact: ContactInfo = {

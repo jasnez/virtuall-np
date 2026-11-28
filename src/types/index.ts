@@ -3,6 +3,7 @@ export interface Address {
   city: string;
   country: string;
   zip: string;
+  countryCode: string;
 }
 
 export interface ContactInfo {
