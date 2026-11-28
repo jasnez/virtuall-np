@@ -1,34 +1,24 @@
 import sitemap from "./sitemap";
 
-describe("sitemap (metadata route)", () => {
-  it("exports array of url objects with correct priorities", () => {
-    const entries = sitemap();
+describe("sitemap", () => {
+  it("lists the six canonical URLs with their priorities", () => {
+    const byUrl = new Map(sitemap().map((entry) => [entry.url, entry]));
 
-    expect(Array.isArray(entries)).toBe(true);
-    expect(entries.length).toBe(6);
+    expect([...byUrl.keys()]).toEqual([
+      "https://www.virtuall-np.com",
+      "https://www.virtuall-np.com/services",
+      "https://www.virtuall-np.com/packages",
+      "https://www.virtuall-np.com/how-we-work",
+      "https://www.virtuall-np.com/contact",
+      "https://www.virtuall-np.com/privacy-policy",
+    ]);
+    expect([...byUrl.values()].map((entry) => entry.priority)).toEqual([1.0, 0.9, 0.8, 0.8, 0.7, 0.3]);
+  });
 
-    const byUrl = new Map(entries.map((e: any) => [e.url, e]));
-
-    expect(byUrl.get("https://www.virtuall-np.com/")?.priority).toBe(1.0);
-
-    expect(byUrl.get("https://www.virtuall-np.com/services/")?.priority).toBe(
-      0.9,
-    );
-    expect(byUrl.get("https://www.virtuall-np.com/packages/")?.priority).toBe(0.8);
-    expect(byUrl.get("https://www.virtuall-np.com/how-we-work/")?.priority).toBe(
-      0.8,
-    );
-    expect(byUrl.get("https://www.virtuall-np.com/contact/")?.priority).toBe(0.7);
-    expect(
-      byUrl.get("https://www.virtuall-np.com/privacy-policy/")?.priority,
-    ).toBe(0.3);
-
-    for (const e of entries) {
-      expect(typeof e.url).toBe("string");
-      expect(e.changeFrequency).toBe("monthly");
-      expect(e.priority).toEqual(expect.any(Number));
-      expect(e.lastModified instanceof Date).toBe(true);
+  it("does not claim a modification date it does not track", () => {
+    for (const entry of sitemap()) {
+      expect(entry).not.toHaveProperty("lastModified");
+      expect(entry.changeFrequency).toBe("monthly");
     }
   });
 });
-
