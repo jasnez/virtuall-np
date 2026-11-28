@@ -4,7 +4,8 @@ import userEvent from "@testing-library/user-event";
 
 jest.mock("next/font/google", () => ({
   __esModule: true,
-  Inter: () => ({ className: "inter-class" }),
+  Inter: () => ({ variable: "inter-variable" }),
+  Source_Serif_4: () => ({ variable: "source-serif-variable" }),
 }));
 
 jest.mock("@/components/Header", () => ({

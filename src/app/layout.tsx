@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import siteConfig from "@/content/site-config.json";
 import { Header } from "@/components/Header";
@@ -7,13 +7,11 @@ import { Footer } from "@/components/Footer";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { CookieConsent } from "@/components/CookieConsent";
 
-const inter = Inter({
+// Both families are variable fonts, so no weight list is needed.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
-  // For better LCP on above-the-fold content, load only weights we need most.
-  // Hero uses `font-bold` (700) and most UI uses regular (400).
-  weight: ["400", "700"],
-  // Hint Next/font to preload the font for better LCP.
-  preload: true,
+  variable: "--font-source-serif",
   display: "swap",
 });
 
@@ -71,7 +69,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.className}>
+    <html lang="en" className={`${inter.variable} ${sourceSerif.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
