@@ -195,7 +195,7 @@ export default function ContactClient() {
         <SectionWrapper bgColor="white" padding="lg">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <form
-              onSubmit={handleSubmit(onSubmit)}
+              onSubmit={(event) => void handleSubmit(onSubmit)(event)}
               className="space-y-4"
               noValidate
             >
