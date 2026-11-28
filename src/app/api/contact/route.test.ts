@@ -100,6 +100,7 @@ describe("POST /api/contact", () => {
       message: "Spam message",
       website: "http://spam.example.com",
     };
+    const warnSpy = jest.spyOn(console, "warn").mockImplementation(() => {});
 
     const res = await POST(createRequest(body));
     expect(res.status).toBe(200);
@@ -108,6 +109,9 @@ describe("POST /api/contact", () => {
 
     const { __sendMock } = jest.requireMock("resend");
     expect(__sendMock).not.toHaveBeenCalled();
+    expect(warnSpy).toHaveBeenCalledTimes(1);
+    expect(warnSpy).toHaveBeenCalledWith("Contact form honeypot triggered");
+    warnSpy.mockRestore();
   });
 
   it("returns 415 when Content-Type is not application/json", async () => {

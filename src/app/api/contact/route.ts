@@ -157,6 +157,7 @@ export async function POST(req: Request) {
 
   // Honeypot: if website is filled, pretend success but skip email
   if (body.website && body.website.trim().length > 0) {
+    console.warn("Contact form honeypot triggered");
     return NextResponse.json({
       success: true,
       message: "Message sent successfully.",
