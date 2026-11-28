@@ -233,12 +233,25 @@ export async function POST(req: Request) {
 
   try {
     const resend = new Resend(apiKey);
-    await resend.emails.send({
+    const { data: sent, error: sendError } = await resend.emails.send({
       to: toEmail,
       from: "VirtuALL NP Website <noreply@virtuall-np.com>",
+      replyTo: data.email,
       subject: `New Inquiry from ${safeName}`,
       html,
     });
+
+    if (sendError || !sent?.id) {
+      // Log the provider's reason only; never the sender's details.
+      console.error("Contact email was not sent", {
+        name: sendError?.name ?? "missing_id",
+        message: sendError?.message ?? "Resend returned no email id.",
+      });
+      return NextResponse.json(
+        { success: false, error: "Failed to send message." },
+        { status: 502 },
+      );
+    }
 
     return NextResponse.json({
       success: true,

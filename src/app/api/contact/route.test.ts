@@ -41,6 +41,7 @@ describe("POST /api/contact", () => {
     delete process.env.TURNSTILE_SECRET_KEY;
     const { __sendMock } = jest.requireMock("resend");
     __sendMock.mockReset();
+    __sendMock.mockResolvedValue({ data: { id: "email_test_id" }, error: null });
   });
 
   afterAll(() => {
@@ -300,5 +301,49 @@ describe("POST /api/contact", () => {
     const { __sendMock } = jest.requireMock("resend");
     expect(__sendMock).toHaveBeenCalled();
   });
-});
 
+  const validBody = {
+    name: "John Doe",
+    email: "john@example.com",
+    serviceInterest: "research",
+    message: "This is a valid message about a project.",
+    website: "",
+  };
+
+  it("returns 502 and logs when Resend returns an error object", async () => {
+    const { __sendMock } = jest.requireMock("resend");
+    __sendMock.mockResolvedValue({
+      data: null,
+      error: { name: "validation_error", message: "Invalid from address" },
+    });
+    const errorSpy = jest.spyOn(console, "error").mockImplementation(() => {});
+
+    const res = await POST(createRequest(validBody, "10.0.0.11"));
+
+    expect(res.status).toBe(502);
+    expect(await res.json()).toEqual({ success: false, error: "Failed to send message." });
+    expect(errorSpy).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(errorSpy.mock.calls[0])).not.toContain("john@example.com");
+    errorSpy.mockRestore();
+  });
+
+  it("returns 502 when Resend returns neither an error nor an id", async () => {
+    const { __sendMock } = jest.requireMock("resend");
+    __sendMock.mockResolvedValue({ data: null, error: null });
+    const errorSpy = jest.spyOn(console, "error").mockImplementation(() => {});
+
+    const res = await POST(createRequest(validBody, "10.0.0.12"));
+
+    expect(res.status).toBe(502);
+    expect(errorSpy).toHaveBeenCalledTimes(1);
+    errorSpy.mockRestore();
+  });
+
+  it("sets replyTo to the sender's address", async () => {
+    const res = await POST(createRequest(validBody, "10.0.0.13"));
+
+    expect(res.status).toBe(200);
+    const { __sendMock } = jest.requireMock("resend");
+    expect(__sendMock.mock.calls[0][0].replyTo).toBe("john@example.com");
+  });
+});
