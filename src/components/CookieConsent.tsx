@@ -49,34 +49,36 @@ function setStoredConsent(value: ConsentValue) {
   writeCookie(CONSENT_KEY, value);
 }
 
+// Stored consent is read on the client only; the server snapshot means "not known yet".
+const subscribeNoop = () => () => {};
+const SERVER_SNAPSHOT = "pending";
+
 export function CookieConsent() {
-  const [ready, setReady] = React.useState(false);
-  const [visible, setVisible] = React.useState(false);
+  const stored = React.useSyncExternalStore(
+    subscribeNoop,
+    getStoredConsent,
+    () => SERVER_SNAPSHOT,
+  );
+  const [dismissed, setDismissed] = React.useState(false);
   const [slideIn, setSlideIn] = React.useState(false);
+  const visible = stored === null && !dismissed;
 
   React.useEffect(() => {
-    const stored = getStoredConsent();
-    if (stored) {
-      setVisible(false);
-      setReady(true);
-      return;
-    }
-
-    setVisible(true);
-    setReady(true);
+    if (!visible) return;
     // Trigger slide-up transition on next paint
-    requestAnimationFrame(() => setSlideIn(true));
-  }, []);
+    const frame = requestAnimationFrame(() => setSlideIn(true));
+    return () => cancelAnimationFrame(frame);
+  }, [visible]);
 
   const onChoose = React.useCallback((value: ConsentValue) => {
     setStoredConsent(value);
     if (value === "accepted") {
       initGA4();
     }
-    setVisible(false);
+    setDismissed(true);
   }, []);
 
-  if (!ready || !visible) return null;
+  if (!visible) return null;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-[60]">

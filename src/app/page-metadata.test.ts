@@ -86,10 +86,10 @@ describe("Page metadata (title/description + OG/twitter)", () => {
       const images = c.metadata.openGraph?.images;
       expect(images).toBeDefined();
       expect(Array.isArray(images)).toBe(true);
-      expect(images?.[0]?.url).toBe(ogImageUrl);
+      expect((images as { url: string }[] | undefined)?.[0]?.url).toBe(ogImageUrl);
 
       expect(c.metadata.twitter).toBeDefined();
-      expect(c.metadata.twitter?.card).toBe("summary_large_image");
+      expect((c.metadata.twitter as { card?: string } | null | undefined)?.card).toBe("summary_large_image");
       expect(c.metadata.twitter?.title).toBe(expected.ogTitle);
       expect(c.metadata.twitter?.description).toBe(expected.ogDescription);
       expect(c.metadata.twitter?.images).toEqual([ogImageUrl]);

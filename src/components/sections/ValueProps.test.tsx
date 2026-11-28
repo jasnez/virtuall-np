@@ -72,7 +72,7 @@ describe("ValueProps", () => {
       const card = screen.getByRole("heading", {
         name: item.title,
         level: 3,
-      }).closest("[data-testid='value-prop-item']");
+      }).closest<HTMLElement>("[data-testid='value-prop-item']");
 
       expect(card).not.toBeNull();
       const utils = within(card!);

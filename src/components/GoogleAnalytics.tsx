@@ -12,14 +12,16 @@ function readCookie(name: string) {
   return decodeURIComponent(match.slice(prefix.length));
 }
 
+// Consent is read once per render; nothing in this component changes it.
+const subscribeNoop = () => () => {};
+
 export function GoogleAnalytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_ID ?? "";
-  const [enabled, setEnabled] = React.useState(false);
-
-  React.useEffect(() => {
-    const consent = readCookie("cookie-consent");
-    setEnabled(consent === "accepted");
-  }, []);
+  const enabled = React.useSyncExternalStore(
+    subscribeNoop,
+    () => readCookie("cookie-consent") === "accepted",
+    () => false,
+  );
 
   if (!gaId) return null;
   if (!enabled) return null;

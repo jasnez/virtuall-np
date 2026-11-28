@@ -1,4 +1,4 @@
-import type { EmailParams } from "resend";
+import type { SendEmailParams } from "./send-email";
 
 describe("send-email helper", () => {
   const originalEnv = process.env;
@@ -29,7 +29,7 @@ describe("send-email helper", () => {
 
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const mod = require("./send-email") as {
-      sendEmail: (params: EmailParams & { html: string }) => Promise<unknown>;
+      sendEmail: (params: SendEmailParams) => Promise<unknown>;
     };
 
     await mod.sendEmail({

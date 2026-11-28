@@ -28,7 +28,7 @@ async function expectMinTouchTarget(locator: Locator) {
 }
 
 async function gridColumns(page: any, selector: string) {
-  return page.evaluate((sel) => {
+  return page.evaluate((sel: string) => {
     const el = document.querySelector(sel) as HTMLElement | null;
     if (!el) return null;
     const cs = window.getComputedStyle(el);

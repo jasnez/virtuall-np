@@ -19,7 +19,7 @@ describe("StructuredData (JSON-LD)", () => {
     expect(types).toContain("LocalBusiness");
     expect(types).toContain("WebSite");
 
-    const org = jsonLd["@graph"].find((n: any) => n["@type"] === "Organization");
+    const org = jsonLd["@graph"].find((n: any) => n["@type"] === "Organization") as any;
     expect(org.name).toBe(siteConfig.siteName);
     expect(org.url).toBe(siteConfig.url);
     expect(org.logo).toBe(`${siteConfig.url}${siteConfig.logoUrl}`);
@@ -33,7 +33,7 @@ describe("StructuredData (JSON-LD)", () => {
 
     const localBusiness = jsonLd["@graph"].find(
       (n: any) => n["@type"] === "LocalBusiness",
-    );
+    ) as any;
     expect(localBusiness["@id"]).toBe(`${siteConfig.url}#local-business`);
     expect(localBusiness.name).toBe(siteConfig.siteName);
     expect(localBusiness.url).toBe(siteConfig.url);
@@ -41,7 +41,7 @@ describe("StructuredData (JSON-LD)", () => {
     expect(localBusiness.email).toBe(siteConfig.contact.email);
     expect(localBusiness.openingHours).toBe(siteConfig.openingHours);
 
-    const website = jsonLd["@graph"].find((n: any) => n["@type"] === "WebSite");
+    const website = jsonLd["@graph"].find((n: any) => n["@type"] === "WebSite") as any;
     expect(website["@id"]).toBe(`${siteConfig.url}#website`);
     expect(website.url).toBe(siteConfig.url);
     expect(website.publisher).toEqual({ "@id": `${siteConfig.url}#organization` });
@@ -62,7 +62,7 @@ describe("StructuredData (JSON-LD)", () => {
 
   it("services: generates one Service schema per service", () => {
     const jsonLd = generateJsonLd("services");
-    const graph = jsonLd["@graph"];
+    const graph = jsonLd["@graph"] as any[];
 
     expect(graph).toHaveLength(services.length);
 
