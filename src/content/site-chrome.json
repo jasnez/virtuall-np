@@ -1,0 +1,26 @@
+{
+  "skipLink": "Skip to content",
+  "homeLabel": "Home",
+  "nav": [
+    { "label": "Services", "href": "/services" },
+    { "label": "Pricing", "href": "/packages" },
+    { "label": "How We Work", "href": "/how-we-work" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "headerCta": { "label": "Request a paid trial", "href": "/contact?service=agency-trial" },
+  "menu": { "open": "Open menu", "close": "Close menu", "title": "Menu" },
+  "footer": {
+    "description": "Human-written blog articles for agencies and brands, with monthly plans and one-off writing from your brief.",
+    "linksHeading": "Quick links",
+    "contactHeading": "Contact",
+    "privacyLabel": "Privacy Policy",
+    "cookieSettingsLabel": "Cookie settings",
+    "rights": "All rights reserved."
+  },
+  "cookieBanner": {
+    "label": "Cookie consent",
+    "text": "We use cookies to analyze site traffic and improve your experience. By clicking Accept, you consent to our use of cookies.",
+    "accept": "Accept",
+    "decline": "Decline"
+  }
+}

@@ -4,8 +4,7 @@ import "./globals.css";
 import siteConfig from "@/content/site-config.json";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { GoogleAnalytics } from "@/components/GoogleAnalytics";
-import { CookieConsent } from "@/components/CookieConsent";
+import { CookieBanner } from "@/components/CookieBanner";
 
 // Both families are variable fonts, so no weight list is needed.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -81,7 +80,6 @@ export default function RootLayout({
         <link rel="preconnect" href="https://www.googletagmanager.com" />
       </head>
       <body className="antialiased">
-        <GoogleAnalytics />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:ring-2 focus:ring-accent focus:bg-white focus:text-text-main px-4 py-2 rounded-lg transition-colors duration-200 ease-out"
@@ -93,7 +91,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <CookieConsent />
+        <CookieBanner />
       </body>
     </html>
   );

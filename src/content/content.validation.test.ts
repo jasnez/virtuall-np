@@ -155,6 +155,45 @@ const MetadataSchema = z.object({
   contact: PageMetaSchema,
 });
 
+const LinkSchema = z.object({
+  label: z.string().min(1),
+  href: z.string().min(1),
+});
+
+const SiteChromeSchema = z
+  .object({
+    skipLink: z.string().min(1),
+    homeLabel: z.string().min(1),
+    nav: z.array(LinkSchema).length(4),
+    headerCta: LinkSchema,
+    menu: z
+      .object({
+        open: z.string().min(1),
+        close: z.string().min(1),
+        title: z.string().min(1),
+      })
+      .strict(),
+    footer: z
+      .object({
+        description: z.string().min(1),
+        linksHeading: z.string().min(1),
+        contactHeading: z.string().min(1),
+        privacyLabel: z.string().min(1),
+        cookieSettingsLabel: z.string().min(1),
+        rights: z.string().min(1),
+      })
+      .strict(),
+    cookieBanner: z
+      .object({
+        label: z.string().min(1),
+        text: z.string().min(1),
+        accept: z.string().min(1),
+        decline: z.string().min(1),
+      })
+      .strict(),
+  })
+  .strict();
+
 describe("src/content JSON", () => {
   it("site-config.json is valid and complete", () => {
     SiteConfigSchema.parse(readJson("site-config.json"));
@@ -183,5 +222,8 @@ describe("src/content JSON", () => {
   it("metadata.json defines per-page SEO metadata", () => {
     MetadataSchema.parse(readJson("metadata.json"));
   });
-});
 
+  it("site-chrome.json is valid and complete", () => {
+    SiteChromeSchema.parse(readJson("site-chrome.json"));
+  });
+});
