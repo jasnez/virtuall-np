@@ -5,6 +5,7 @@ import siteConfig from "@/content/site-config.json";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieBanner } from "@/components/CookieBanner";
+import chrome from "@/content/site-chrome.json";
 
 // Both families are variable fonts, so no weight list is needed.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -69,22 +70,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${sourceSerif.variable}`}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link rel="preconnect" href="https://www.google-analytics.com" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-      </head>
       <body className="antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:ring-2 focus:ring-accent focus:bg-white focus:text-text-main px-4 py-2 rounded-lg transition-colors duration-200 ease-out"
+          className="sr-only rounded-ui bg-paper px-4 py-3 text-ui font-semibold text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60]"
         >
-          Skip to content
+          {chrome.skipLink}
         </a>
         <Header />
         <main id="main-content" className="min-h-screen">

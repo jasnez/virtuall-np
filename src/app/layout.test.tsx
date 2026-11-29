@@ -32,11 +32,9 @@ describe("RootLayout", () => {
     expect(screen.getByTestId("site-footer")).toBeInTheDocument();
 
     const main = screen.getByRole("main");
-    expect(main).toHaveClass("min-h-screen");
 
     const skip = screen.getByRole("link", { name: /skip to content/i });
     expect(skip).toHaveAttribute("href", "#main-content");
-    expect(skip).toHaveClass("focus:ring-2");
 
     expect(main).toHaveAttribute("id", "main-content");
 

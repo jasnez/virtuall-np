@@ -1,8 +1,8 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 
 jest.mock("next/link", () => {
-  const React = require("react");
+  const React = jest.requireActual<typeof import("react")>("react");
   return {
     __esModule: true,
     default: React.forwardRef(
@@ -19,82 +19,36 @@ import siteConfig from "@/content/site-config.json";
 import { Footer } from "./Footer";
 
 describe("Footer", () => {
-  it("renders basic layout and headings", () => {
+  it("links to every page from server-rendered markup", () => {
     render(<Footer />);
-
-    expect(screen.getByText("VirtuALL NP")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Quick Links" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Contact" })).toBeInTheDocument();
-
-    const footer = screen.getByTestId("site-footer");
-    expect(footer).toHaveClass(
-      "relative",
-      "overflow-hidden",
-      "bg-gradient-to-br",
-      "from-primary",
-      "to-[#0F2440]",
-      "text-white",
-    );
-
-    const patternLayer = screen.getByTestId("footer-pattern");
-    expect(patternLayer).toHaveAttribute("aria-hidden", "true");
-    expect(patternLayer).toHaveClass("absolute", "inset-0", "opacity-5");
-
-    const footerGrid = footer.querySelector("div.grid");
-    expect(footerGrid).not.toBeNull();
-    expect(footerGrid).toHaveClass("grid-cols-1");
-    expect(footerGrid).toHaveClass("md:grid-cols-3");
+    expect(screen.getByTestId("site-footer")).toBeInTheDocument();
+    const nav = screen.getByRole("navigation", { name: "Footer" });
+    const hrefs = within(nav).getAllByRole("link").map((link) => link.getAttribute("href"));
+    expect(hrefs).toEqual(["/", "/services", "/packages", "/how-we-work", "/contact", "/privacy-policy"]);
+    expect(within(nav).getByRole("link", { name: "Pricing" })).toBeInTheDocument();
   });
 
-  it("renders quick links to all pages", () => {
+  it("shows the footer copy from the brief and the contact details", () => {
     render(<Footer />);
-
-    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "Services" })).toHaveAttribute(
+    expect(screen.getByText(/Human-written blog articles for agencies and brands/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: siteConfig.contact.email })).toHaveAttribute(
       "href",
-      "/services",
+      `mailto:${siteConfig.contact.email}`,
     );
-    expect(screen.getByRole("link", { name: "How We Work" })).toHaveAttribute(
-      "href",
-      "/how-we-work",
-    );
-    expect(screen.getByRole("link", { name: "Packages" })).toHaveAttribute(
-      "href",
-      "/packages",
-    );
-    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute(
-      "href",
-      "/contact",
-    );
-  });
-
-  it("renders contact info from site-config.json", () => {
-    render(<Footer />);
-
-    expect(
-      screen.getByRole("link", { name: siteConfig.contact.email }),
-    ).toHaveAttribute("href", `mailto:${siteConfig.contact.email}`);
-
-    const telHref = `tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`;
     expect(screen.getByRole("link", { name: siteConfig.contact.phone })).toHaveAttribute(
       "href",
-      telHref,
+      `tel:${siteConfig.contact.phone.replace(/\s/g, "")}`,
     );
-
-    const address = `${siteConfig.contact.address.street}, ${siteConfig.contact.address.zip} ${siteConfig.contact.address.city}, ${siteConfig.contact.address.country}`;
-    expect(screen.getByText(address)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`${new Date().getFullYear()} VirtuALL NP`))).toBeInTheDocument();
   });
 
-  it("renders copyright and Privacy Policy link", () => {
+  it("offers cookie settings only when analytics is configured", () => {
+    const { unmount } = render(<Footer />);
+    expect(screen.queryByRole("button", { name: "Cookie settings" })).toBeNull();
+    unmount();
+    process.env.NEXT_PUBLIC_GA_ID = "G-TEST123";
     render(<Footer />);
-
-    expect(
-      screen.getByText("© 2026 VirtuALL NP. All rights reserved."),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute(
-      "href",
-      "/privacy-policy",
-    );
+    expect(screen.getByRole("button", { name: "Cookie settings" })).toBeInTheDocument();
+    delete process.env.NEXT_PUBLIC_GA_ID;
   });
 });
-
