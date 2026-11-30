@@ -110,30 +110,44 @@ const FaqItemSchema = z.object({
   answer: z.string().min(1),
 });
 
-const HomepageSchema = z.object({
-  hero: z.object({
-    headline: z.string().min(1),
-    subheadline: z.string().min(1),
-    primaryCtaText: z.string().min(1),
-    secondaryCtaText: z.string().min(1),
-  }),
-  valueProps: z.array(
-    z.object({
-      title: z.string().min(1),
+const HomepageSchema = z
+  .object({
+    hero: z.object({ heading: z.string().min(1), body: z.string().min(1) }).strict(),
+    // Empty until the client confirms the wording (C2).
+    proofLine: z.string(),
+    whatWeDo: z
+      .object({
+        heading: z.string().min(1),
+        intro: z.string().min(1),
+        retainer: z.string().min(1),
+        trial: z.string().min(1),
+        standalone: z.string().min(1),
+      })
+      .strict(),
+    whyTeamsChoose: z
+      .object({
+        heading: z.string().min(1),
+        items: z
+          .array(z.object({ title: z.string().min(1), description: z.string().min(1) }).strict())
+          .length(4),
+      })
+      .strict(),
+    whyWorkWithUs: z
+      .object({
+        heading: z.string().min(1),
+        intro: z.string().min(1),
+        processLinkLabel: z.string().min(1),
+      })
+      .strict(),
+    closing: z.object({ heading: z.string().min(1), body: z.string().min(1) }).strict(),
+    // Still used by /packages and /how-we-work until phase 3b.
+    cta: z.object({
+      headline: z.string().min(1),
       description: z.string().min(1),
-      icon: z.string().min(1),
+      ctaText: z.string().min(1),
     }),
-  ).length(4),
-  trust: z.object({
-    headline: z.string().min(1),
-    narrative: z.array(z.string().min(1)).min(2),
-  }),
-  cta: z.object({
-    headline: z.string().min(1),
-    description: z.string().min(1),
-    ctaText: z.string().min(1),
-  }),
-});
+  })
+  .strict();
 
 const PageMetaSchema = z
   .object({
@@ -211,7 +225,7 @@ describe("src/content JSON", () => {
     z.array(FaqItemSchema).length(8).parse(readJson("faq.json"));
   });
 
-  it("homepage.json contains hero, value props, trust and CTA", () => {
+  it("homepage.json contains every homepage section", () => {
     HomepageSchema.parse(readJson("homepage.json"));
   });
 

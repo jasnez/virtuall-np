@@ -8,6 +8,7 @@ export function Section({
   labelledBy,
   id,
   className,
+  "data-testid": testId,
 }: {
   children: React.ReactNode;
   tone?: "paper" | "alt";
@@ -15,11 +16,13 @@ export function Section({
   labelledBy?: string;
   id?: string;
   className?: string;
+  "data-testid"?: string;
 }): React.JSX.Element {
   return (
     <section
       id={id}
       aria-labelledby={labelledBy}
+      data-testid={testId}
       className={cx(
         "py-section",
         tone === "alt" ? "bg-paper-alt" : "bg-paper",

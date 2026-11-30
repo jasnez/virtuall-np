@@ -1,14 +1,14 @@
 [
   {
     "step": 1,
-    "title": "Discovery",
-    "description": "We start by understanding your offer, audience, goals, and constraints. This gives us the context we need to write something accurate, useful, and aligned with your brand.",
+    "title": "Brief and schedule",
+    "description": "We confirm the audience, angle, target length, guidelines, and draft date from your brief.",
     "icon": "clipboard-list"
   },
   {
     "step": 2,
-    "title": "Research & Direction",
-    "description": "We review your materials, study relevant context, and identify the strongest angle for the work. That may include market research, competitor review, source gathering, or message clarification.",
+    "title": "Focused research",
+    "description": "We review supplied sources and verify facts relevant to the brief.",
     "icon": "search"
   },
   {
@@ -26,7 +26,7 @@
   {
     "step": 5,
     "title": "Delivery & Revisions",
-    "description": "You receive polished final work, room for revisions, and support through the handoff so you can publish with confidence.",
+    "description": "We send the draft for feedback and make revisions within the agreed scope.",
     "icon": "rocket"
   }
 ]

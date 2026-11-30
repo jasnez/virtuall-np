@@ -1,39 +1,45 @@
 {
   "hero": {
-    "headline": "Content that earns trust. Written by humans who understand why it matters.",
-    "subheadline": "VirtuALL NP helps brands turn complex offers into clear, credible content that sounds human because it is. Every project is researched, written, and edited by real people who care about accuracy, tone, and results.",
-    "primaryCtaText": "Get a Quote",
-    "secondaryCtaText": "View Services"
+    "heading": "Human-written blog content for agencies",
+    "body": "Send us your blog briefs and we’ll handle focused research, writing, and editing. Reserve monthly capacity for a steady queue or start with one paid trial article."
   },
-  "valueProps": [
-    {
-      "title": "Clarity without filler",
-      "description": "We strip away vague language, sharpen the message, and make your value easy to understand.",
-      "icon": "sparkle"
-    },
-    {
-      "title": "Research that holds up",
-      "description": "We build content on real sources, real context, and real thinking, so your message feels credible from the first line.",
-      "icon": "search"
-    },
-    {
-      "title": "A genuinely human voice",
-      "description": "Everything we deliver is written and edited by humans. The result is content with rhythm, judgment, and tone that doesn’t sound manufactured.",
-      "icon": "message-circle"
-    },
-    {
-      "title": "Structured to be understood",
-      "description": "We organize information so readers can scan it easily, trust it quickly, and find the answers they need without friction.",
-      "icon": "bot"
-    }
-  ],
-  "trust": {
-    "headline": "Built for teams who can’t afford generic.",
-    "narrative": [
-      "If your offer is nuanced, technical, or hard to explain, generic copy does more than underperform. It creates confusion.",
-      "We help you say the right thing, in the right voice, with the right level of clarity. That means stronger positioning, smoother sales conversations, and content you can actually stand behind.",
-      "Our process is thoughtful, collaborative, and built around quality from the start. No shortcuts. No filler. No faceless production line."
+  "proofLine": "",
+  "whatWeDo": {
+    "heading": "What We Do",
+    "intro": "Monthly blog writing for agencies, with one-off articles available for agencies, brands, small businesses, and service providers.",
+    "retainer": "Human-written blog posts from your briefs, with reserved monthly capacity and two consolidated revision rounds.",
+    "trial": "Try one blog article from your brief, up to 1,000 words, for US$125.",
+    "standalone": "Send us a complete brief for one human-written article. From US$150."
+  },
+  "whyTeamsChoose": {
+    "heading": "Why teams choose VirtuALL NP",
+    "items": [
+      {
+        "title": "Clarity without filler",
+        "description": "We strip away vague language, sharpen the message, and make your value easy to understand."
+      },
+      {
+        "title": "Research that holds up",
+        "description": "We build content on real sources, real context, and real thinking, so your message feels credible from the first line."
+      },
+      {
+        "title": "A genuinely human voice",
+        "description": "Everything we deliver is written and edited by humans. The result is content with rhythm, judgment, and tone that doesn’t sound manufactured."
+      },
+      {
+        "title": "Structured to be understood",
+        "description": "We organize information so readers can scan it easily, trust it quickly, and find the answers they need without friction."
+      }
     ]
+  },
+  "whyWorkWithUs": {
+    "heading": "Why Work With Us",
+    "intro": "We work from your briefs and brand guidelines, confirm draft dates, and handle focused research, writing, and editing. Retainer and trial work includes two consolidated revision rounds on the agreed brief.",
+    "processLinkLabel": "How We Work"
+  },
+  "closing": {
+    "heading": "Want to try us on one brief?",
+    "body": "Send a representative brief for a blog article of up to 1,000 words. We’ll confirm fit and timing for the US$125 paid trial."
   },
   "cta": {
     "headline": "Ready for content that sounds like your brand and reads like it was written with care?",
