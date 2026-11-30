@@ -1,38 +1,10 @@
 import type { Metadata } from "next";
+
+import pageMetadata from "@/content/metadata.json";
+import { buildPageMetadata } from "@/lib/metadata";
 import siteConfig from "@/content/site-config.json";
 
-const ogImageUrl = "/opengraph-image";
-
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "Read VirtuALL NP's Privacy Policy to understand what data we collect, how analytics and cookies are used, and how to exercise your privacy rights.",
-  alternates: {
-    canonical: `${siteConfig.url}/privacy-policy`,
-  },
-  openGraph: {
-    title: "Privacy Policy",
-    description:
-      "Read VirtuALL NP's Privacy Policy to understand what data we collect, how analytics and cookies are used, and how to exercise your privacy rights.",
-    url: `${siteConfig.url}/privacy-policy`,
-    type: "website",
-    images: [
-      {
-        url: ogImageUrl,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.siteName,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Privacy Policy",
-    description:
-      "Read VirtuALL NP's Privacy Policy to understand what data we collect, how analytics and cookies are used, and how to exercise your privacy rights.",
-    images: [ogImageUrl],
-  },
-};
+export const metadata: Metadata = buildPageMetadata({ ...pageMetadata.privacy, path: "/privacy-policy" });
 
 export default function PrivacyPolicyPage() {
   return (

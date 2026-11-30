@@ -4,14 +4,12 @@ import { Bot, PenLine, Search, Sparkles } from "lucide-react";
 
 import services from "@/content/services.json";
 import pageMetadata from "@/content/metadata.json";
-import siteConfig from "@/content/site-config.json";
+import { buildPageMetadata } from "@/lib/metadata";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Button } from "@/components/ui/Button";
 import { AnimateIn } from "@/components/ui/AnimateIn";
 import StructuredData from "@/components/StructuredData";
 import { PAGE_CONTAINER_X } from "@/lib/page-layout";
-
-const ogImageUrl = "/opengraph-image";
 
 const iconMap: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>> =
   {
@@ -21,33 +19,7 @@ const iconMap: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>
     bot: Bot,
   };
 
-export const metadata: Metadata = {
-  title: pageMetadata.services.title,
-  description: pageMetadata.services.description,
-  alternates: {
-    canonical: `${siteConfig.url}/services`,
-  },
-  openGraph: {
-    title: pageMetadata.services.ogTitle,
-    description: pageMetadata.services.ogDescription,
-    url: `${siteConfig.url}/services`,
-    type: "website",
-    images: [
-      {
-        url: ogImageUrl,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.siteName,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageMetadata.services.ogTitle,
-    description: pageMetadata.services.ogDescription,
-    images: [ogImageUrl],
-  },
-};
+export const metadata: Metadata = buildPageMetadata({ ...pageMetadata.services, path: "/services" });
 
 export default function ServicesPage() {
   return (

@@ -23,17 +23,13 @@ const ContactInfoSchema = z.object({
 });
 
 const SeoDefaultsSchema = z.object({
-  title: z.string().min(1),
   description: z.string().min(1),
-  ogTitle: z.string().min(1),
-  ogDescription: z.string().min(1),
   /** Exact `content` value from Search Console → HTML tag (optional). */
   googleSiteVerification: z.string().min(1).optional(),
 });
 
 const SiteConfigSchema = z.object({
   siteName: z.string().min(1),
-  tagline: z.string().min(1),
   url: z.string().url(),
   contact: ContactInfoSchema,
   social: z.record(z.string(), z.string()),
@@ -139,20 +135,20 @@ const HomepageSchema = z.object({
   }),
 });
 
-const PageMetaSchema = z.object({
-  title: z.string().min(1),
-  description: z.string().min(1),
-  ogTitle: z.string().min(1),
-  ogDescription: z.string().min(1),
-});
+const PageMetaSchema = z
+  .object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+  })
+  .strict();
 
 const MetadataSchema = z.object({
   home: PageMetaSchema,
   services: PageMetaSchema,
   pricing: PageMetaSchema,
   process: PageMetaSchema,
-  faq: PageMetaSchema,
   contact: PageMetaSchema,
+  privacy: PageMetaSchema,
 });
 
 const LinkSchema = z.object({

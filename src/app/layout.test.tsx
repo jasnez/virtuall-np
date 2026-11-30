@@ -70,10 +70,7 @@ describe("RootLayout", () => {
   });
 
   it("exports default metadata and viewport", () => {
-    expect(metadata.title).toEqual({
-      default: "VirtuALL NP",
-      template: "%s | VirtuALL NP",
-    });
+    expect(metadata.title).toBe("VirtuALL NP");
     expect(typeof metadata.description).toBe("string");
 
     expect(metadata.openGraph).toEqual(

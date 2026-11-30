@@ -27,7 +27,7 @@ import Page, { metadata } from "./page";
 
 describe("Home page", () => {
   it("exports correct metadata", () => {
-    expect(metadata.title).toBe(metadataJson.home.title);
+    expect(metadata.title).toBe(`${metadataJson.home.title} | VirtuALL NP`);
     expect(metadata.description).toBe(metadataJson.home.description);
   });
 

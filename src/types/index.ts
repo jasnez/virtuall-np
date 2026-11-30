@@ -13,15 +13,12 @@ export interface ContactInfo {
 }
 
 export interface SeoDefaults {
-  title: string;
   description: string;
-  ogTitle: string;
-  ogDescription: string;
+  googleSiteVerification?: string;
 }
 
 export interface SiteConfig {
   siteName: string;
-  tagline: string;
   url: string;
   contact: ContactInfo;
   social: Record<string, string>;
@@ -108,7 +105,5 @@ export interface ContactFormData {
 export interface PageMeta {
   title: string;
   description: string;
-  ogTitle: string;
-  ogDescription: string;
 }
 

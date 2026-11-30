@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import siteConfig from "@/content/site-config.json";
+import pageMetadata from "@/content/metadata.json";
 
 export const runtime = "nodejs";
 export const size = { width: 1200, height: 630 };
@@ -59,7 +59,7 @@ export default function OpenGraphImage() {
             opacity: 0.95,
           }}
         >
-          {siteConfig.tagline}
+          {pageMetadata.home.title}
         </div>
       </div>
     ),

@@ -16,6 +16,9 @@ import processPage, {
 import contactPage, {
   metadata as contactMetadata,
 } from "./contact/page";
+import privacyPage, {
+  metadata as privacyMetadata,
+} from "./privacy-policy/page";
 
 const baseUrl = siteConfig.url;
 const ogImageUrl = "/opengraph-image";
@@ -35,31 +38,12 @@ const urlForRoute = (routePath: string) => {
 };
 
 const cases: PageMetaCase[] = [
-  {
-    routePath: "/",
-    metadataKey: "home",
-    metadata: homeMetadata as Metadata,
-  },
-  {
-    routePath: "/services",
-    metadataKey: "services",
-    metadata: servicesMetadata as Metadata,
-  },
-  {
-    routePath: "/packages",
-    metadataKey: "pricing",
-    metadata: pricingMetadata as Metadata,
-  },
-  {
-    routePath: "/how-we-work",
-    metadataKey: "process",
-    metadata: processMetadata as Metadata,
-  },
-  {
-    routePath: "/contact",
-    metadataKey: "contact",
-    metadata: contactMetadata as Metadata,
-  },
+  { routePath: "/", metadataKey: "home", metadata: homeMetadata as Metadata },
+  { routePath: "/services", metadataKey: "services", metadata: servicesMetadata as Metadata },
+  { routePath: "/packages", metadataKey: "pricing", metadata: pricingMetadata as Metadata },
+  { routePath: "/how-we-work", metadataKey: "process", metadata: processMetadata as Metadata },
+  { routePath: "/contact", metadataKey: "contact", metadata: contactMetadata as Metadata },
+  { routePath: "/privacy-policy", metadataKey: "privacy", metadata: privacyMetadata as Metadata },
 ];
 
 describe("Page metadata (title/description + OG/twitter)", () => {
@@ -71,30 +55,25 @@ describe("Page metadata (title/description + OG/twitter)", () => {
     expect(new Set(descriptions).size).toBe(descriptions.length);
   });
 
-  it("matches metadata.json and includes openGraph + twitter fields", () => {
-    cases.forEach((c) => {
+  it.each(cases.map((c) => [c.routePath, c] as const))(
+    "%s matches metadata.json in its title, description and social tags",
+    (_route, c) => {
       const expected = metadataJson[c.metadataKey];
+      const title = `${expected.title} | VirtuALL NP`;
 
-      expect(c.metadata.title).toBe(expected.title);
+      expect(c.metadata.title).toBe(title);
+      expect(title.endsWith(" | VirtuALL NP | VirtuALL NP")).toBe(false);
       expect(c.metadata.description).toBe(expected.description);
-
-      expect(c.metadata.openGraph).toBeDefined();
-      expect(c.metadata.openGraph?.title).toBe(expected.ogTitle);
-      expect(c.metadata.openGraph?.description).toBe(expected.ogDescription);
+      expect(c.metadata.openGraph?.title).toBe(title);
+      expect(c.metadata.twitter?.title).toBe(title);
+      expect((c.metadata.openGraph as { siteName?: string }).siteName).toBe("VirtuALL NP");
       expect(c.metadata.openGraph?.url).toBe(urlForRoute(c.routePath));
 
-      const images = c.metadata.openGraph?.images;
-      expect(images).toBeDefined();
-      expect(Array.isArray(images)).toBe(true);
-      expect((images as { url: string }[] | undefined)?.[0]?.url).toBe(ogImageUrl);
-
-      expect(c.metadata.twitter).toBeDefined();
+      expect((c.metadata.openGraph?.images as { url: string }[] | undefined)?.[0]?.url).toBe(ogImageUrl);
       expect((c.metadata.twitter as { card?: string } | null | undefined)?.card).toBe("summary_large_image");
-      expect(c.metadata.twitter?.title).toBe(expected.ogTitle);
-      expect(c.metadata.twitter?.description).toBe(expected.ogDescription);
       expect(c.metadata.twitter?.images).toEqual([ogImageUrl]);
-    });
-  });
+    },
+  );
 
   // Ensure imports above don't get tree-shaken away in certain Jest setups.
   it("imports pages successfully", () => {
@@ -103,6 +82,6 @@ describe("Page metadata (title/description + OG/twitter)", () => {
     expect(packagesPage).toBeTruthy();
     expect(processPage).toBeTruthy();
     expect(contactPage).toBeTruthy();
+    expect(privacyPage).toBeTruthy();
   });
 });
-

@@ -23,10 +23,8 @@ type SeoWithOptionalGoogle = typeof siteConfig.seo & {
 const seo = siteConfig.seo as SeoWithOptionalGoogle;
 
 export const metadata: Metadata = {
-  title: {
-    default: "VirtuALL NP",
-    template: "%s | VirtuALL NP",
-  },
+  // Pages set their full title with buildPageMetadata; no template, so no second suffix.
+  title: "VirtuALL NP",
   metadataBase: new URL(siteConfig.url),
   description: siteConfig.seo.description,
   icons: {

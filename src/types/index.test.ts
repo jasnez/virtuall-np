@@ -32,17 +32,13 @@ describe("@/types exports", () => {
 
     const siteConfig: SiteConfig = {
       siteName: "VitruALL NP",
-      tagline: "Tagline",
       url: "https://example.com",
       contact,
       social: {
         linkedin: "https://linkedin.com/in/example",
       },
       seo: {
-        title: "Default title",
         description: "Default description",
-        ogTitle: "OG title",
-        ogDescription: "OG desc",
       },
     };
 
@@ -119,8 +115,6 @@ describe("@/types exports", () => {
     const meta: PageMeta = {
       title: "Title",
       description: "Desc",
-      ogTitle: "OG Title",
-      ogDescription: "OG Desc",
     };
 
     expect(siteConfig.siteName).toBeTruthy();

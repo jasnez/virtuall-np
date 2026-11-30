@@ -1,38 +1,26 @@
 {
   "home": {
-    "title": "Human-Written Content That Earns Trust | VirtuALL NP",
-    "description": "Human-written content and research for brands that need clear messaging, credible positioning, and content that sounds like real people wrote it.",
-    "ogTitle": "Human-Written Content That Earns Trust | VirtuALL NP",
-    "ogDescription": "Human-written content and research for brands that need clear messaging, credible positioning, and content that sounds like real people wrote it."
+    "title": "Human-Written Content That Earns Trust",
+    "description": "Human-written content and research for brands that need clear messaging, credible positioning, and content that sounds like real people wrote it."
   },
   "services": {
-    "title": "Content, Research & Editorial Services | VirtuALL NP",
-    "description": "Explore human-written content, research, and editorial services that help brands communicate clearly, build trust, and sound more credible online.",
-    "ogTitle": "Content, Research & Editorial Services | VirtuALL NP",
-    "ogDescription": "Explore human-written content, research, and editorial services that help brands communicate clearly, build trust, and sound more credible online."
+    "title": "Content, Research & Editorial Services",
+    "description": "Explore human-written content, research, and editorial services that help brands communicate clearly, build trust, and sound more credible online."
   },
   "pricing": {
-    "title": "Packages & Pricing | VirtuALL NP",
-    "description": "View content packages and pricing for human-written website copy, research, and editorial support, from focused projects to deeper strategic work.",
-    "ogTitle": "Packages & Pricing | VirtuALL NP",
-    "ogDescription": "View content packages and pricing for human-written website copy, research, and editorial support, from focused projects to deeper strategic work."
+    "title": "Packages & Pricing",
+    "description": "View content packages and pricing for human-written website copy, research, and editorial support, from focused projects to deeper strategic work."
   },
   "process": {
     "title": "How VirtuALL NP Works | Research, Writing & Editing",
-    "description": "See how VirtuALL NP handles discovery, research, writing, editing, and delivery through a clear, thoughtful, human-first content process.",
-    "ogTitle": "How VirtuALL NP Works | Research, Writing & Editing",
-    "ogDescription": "See how VirtuALL NP handles discovery, research, writing, editing, and delivery through a clear, thoughtful, human-first content process."
-  },
-  "faq": {
-    "title": "FAQ | VirtuALL NP",
-    "description": "Answers to common questions about VirtuALL NP services, research, AI humanization, revisions, and retainers.",
-    "ogTitle": "VirtuALL NP FAQ",
-    "ogDescription": "Everything you need to know before starting—clear answers, no fluff."
+    "description": "See how VirtuALL NP handles discovery, research, writing, editing, and delivery through a clear, thoughtful, human-first content process."
   },
   "contact": {
     "title": "Contact VirtuALL NP | Human-Written Content & Research",
-    "description": "Get in touch with VirtuALL NP for human-written content, research, and editorial support built for brands that value clarity, credibility, and thoughtful communication.",
-    "ogTitle": "Contact VirtuALL NP | Human-Written Content & Research",
-    "ogDescription": "Get in touch with VirtuALL NP for human-written content, research, and editorial support built for brands that value clarity, credibility, and thoughtful communication."
+    "description": "Get in touch with VirtuALL NP for human-written content, research, and editorial support built for brands that value clarity, credibility, and thoughtful communication."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "Read VirtuALL NP's Privacy Policy to understand what data we collect, how analytics and cookies are used, and how to exercise your privacy rights."
   }
 }

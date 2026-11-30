@@ -5,22 +5,41 @@ import path from "node:path";
 const APP_DIR = path.join(process.cwd(), ".next", "server", "app");
 
 const ROUTES = [
-  { route: "/", file: "index.html" },
-  { route: "/services", file: "services.html" },
-  { route: "/packages", file: "packages.html" },
-  { route: "/how-we-work", file: "how-we-work.html" },
-  { route: "/contact", file: "contact.html" },
-  { route: "/privacy-policy", file: "privacy-policy.html" },
+  { route: "/", file: "index.html", metadataKey: "home" },
+  { route: "/services", file: "services.html", metadataKey: "services" },
+  { route: "/packages", file: "packages.html", metadataKey: "pricing" },
+  { route: "/how-we-work", file: "how-we-work.html", metadataKey: "process" },
+  { route: "/contact", file: "contact.html", metadataKey: "contact" },
+  { route: "/privacy-policy", file: "privacy-policy.html", metadataKey: "privacy" },
 ];
+
+const SITE_NAME = "VirtuALL NP";
+const pageMetadata = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), "src", "content", "metadata.json"), "utf8"),
+);
+
+const decodeEntities = (value) =>
+  value
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+
+const metaContent = (html, attribute, name) => {
+  const tag = html.match(new RegExp(`<meta[^>]*${attribute}="${name}"[^>]*>`, "i"))?.[0];
+  const content = tag?.match(/content="([^"]*)"/i)?.[1];
+  return content === undefined ? null : decodeEntities(content);
+};
 
 const FOOTER_LINKS = ["/services", "/packages", "/how-we-work", "/contact", "/privacy-policy"];
 
 const problems = [];
 const report = (route, message) => problems.push(`${route}: ${message}`);
 
-const pages = ROUTES.map(({ route, file }) => {
+const pages = ROUTES.map(({ route, file, metadataKey }) => {
   const fullPath = path.join(APP_DIR, file);
-  return { route, html: fs.existsSync(fullPath) ? fs.readFileSync(fullPath, "utf8") : null };
+  return { route, metadataKey, html: fs.existsSync(fullPath) ? fs.readFileSync(fullPath, "utf8") : null };
 });
 
 if (pages.every((page) => page.html === null)) {
@@ -28,7 +47,7 @@ if (pages.every((page) => page.html === null)) {
   process.exit(1);
 }
 
-for (const { route, html } of pages) {
+for (const { route, metadataKey, html } of pages) {
   // 1. The page was built.
   if (html === null) {
     report(route, "built HTML file is missing");
@@ -47,6 +66,26 @@ for (const { route, html } of pages) {
 
   // 3. No preconnect hints.
   if (/rel="preconnect"/i.test(html)) report(route, 'has a rel="preconnect" link');
+
+  // 4. One title suffix, and the same title in the social tags.
+  const entry = pageMetadata[metadataKey];
+  if (!entry?.title) {
+    report(route, `metadata.json has no title for "${metadataKey}"`);
+  } else {
+    const expected = `${entry.title} | ${SITE_NAME}`;
+    const rawTitle = html.match(/<title>([^<]*)<\/title>/i)?.[1];
+    const title = rawTitle === undefined ? null : decodeEntities(rawTitle);
+    if (title !== expected) report(route, `<title> is "${title}", expected "${expected}"`);
+
+    const ogTitle = metaContent(html, "property", "og:title");
+    if (ogTitle !== expected) report(route, `og:title is "${ogTitle}", expected "${expected}"`);
+
+    const twitterTitle = metaContent(html, "name", "twitter:title");
+    if (twitterTitle !== expected) report(route, `twitter:title is "${twitterTitle}", expected "${expected}"`);
+  }
+
+  const siteName = metaContent(html, "property", "og:site_name");
+  if (siteName !== SITE_NAME) report(route, `og:site_name is "${siteName}", expected "${SITE_NAME}"`);
 }
 
 if (problems.length > 0) {

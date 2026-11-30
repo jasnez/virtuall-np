@@ -69,7 +69,7 @@ import HowWeWorkPage, { metadata } from "./page";
 
 describe("How We Work page", () => {
   it("exports metadata", () => {
-    expect(metadata.title).toBe(metadataJson.process.title);
+    expect(metadata.title).toBe(`${metadataJson.process.title} | VirtuALL NP`);
   });
 
   it("renders mini hero heading", () => {

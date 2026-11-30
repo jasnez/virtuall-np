@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import pricing from "@/content/packages.json";
 import homepage from "@/content/homepage.json";
 import pageMetadata from "@/content/metadata.json";
-import siteConfig from "@/content/site-config.json";
+import { buildPageMetadata } from "@/lib/metadata";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Button } from "@/components/ui/Button";
 import { AnimateIn } from "@/components/ui/AnimateIn";
@@ -18,35 +18,7 @@ import {
 } from "@/lib/card-surface";
 import { PAGE_CONTAINER_X } from "@/lib/page-layout";
 
-const ogImageUrl = "/opengraph-image";
-
-export const metadata: Metadata = {
-  title: pageMetadata.pricing.title,
-  description: pageMetadata.pricing.description,
-  alternates: {
-    canonical: `${siteConfig.url}/packages`,
-  },
-  openGraph: {
-    title: pageMetadata.pricing.ogTitle,
-    description: pageMetadata.pricing.ogDescription,
-    url: `${siteConfig.url}/packages`,
-    type: "website",
-    images: [
-      {
-        url: ogImageUrl,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.siteName,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageMetadata.pricing.ogTitle,
-    description: pageMetadata.pricing.ogDescription,
-    images: [ogImageUrl],
-  },
-};
+export const metadata: Metadata = buildPageMetadata({ ...pageMetadata.pricing, path: "/packages" });
 
 export default function PackagesPage() {
   const { packages, addOns, retainers, projectPricing } = pricing;

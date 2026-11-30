@@ -65,7 +65,7 @@ import PackagesPage, { metadata } from "./page";
 
 describe("Packages page", () => {
   it("exports metadata with packages in title", () => {
-    expect(metadata.title).toBe(metadataJson.pricing.title);
+    expect(metadata.title).toBe(`${metadataJson.pricing.title} | VirtuALL NP`);
   });
 
   it("renders mini hero heading", () => {
