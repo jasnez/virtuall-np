@@ -107,6 +107,32 @@ test("buttons keep a boundary in forced colors", async ({ page }) => {
   }
 });
 
+test("focus moving up the page is not hidden under the sticky header", async ({ page }) => {
+  // WCAG 2.2 SC 2.4.11 Focus Not Obscured
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.locator("main a, main button").last().focus();
+
+  for (let i = 0; i < 12; i += 1) {
+    await page.keyboard.press("Shift+Tab");
+    const position = await page.evaluate(() => {
+      const active = document.activeElement;
+      const main = document.querySelector("main");
+      const header = document.querySelector('[data-testid="site-header"]');
+      if (!active || !main?.contains(active) || !header) return null;
+      return {
+        label: (active.textContent ?? "").trim().slice(0, 40),
+        top: active.getBoundingClientRect().top,
+        headerBottom: header.getBoundingClientRect().bottom,
+      };
+    });
+    if (position) {
+      expect(position.top, `"${position.label}" is under the header`).toBeGreaterThanOrEqual(position.headerBottom);
+    }
+  }
+});
+
 test("checkpoint screenshots", async ({ page }) => {
   for (const [width, height] of [[1440, 900], [375, 812]] as const) {
     await page.setViewportSize({ width, height });
