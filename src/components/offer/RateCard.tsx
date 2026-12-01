@@ -30,7 +30,7 @@ export function RateCard({
                   </span>
                 )}
               </th>
-              <td className="py-3 text-right align-top font-sans text-ui font-semibold whitespace-nowrap text-ink tabular-nums">
+              <td className="py-3 text-right align-top font-sans text-ui font-semibold text-ink tabular-nums">
                 {row.value}
                 {row.footnoteRef && "*"}
               </td>
