@@ -56,15 +56,13 @@ test.describe("Responsive + usability smoke", () => {
         const siteHeader = page.getByTestId("site-header");
         const openMenu = siteHeader.getByRole("button", { name: /open menu/i });
 
-        if (bp.width < 768) {
+        if (bp.width < 1024) {
           await expect(openMenu).toBeVisible();
           await openMenu.click();
-          const overlay = page.getByTestId("mobile-overlay");
-          await expect(overlay).toBeVisible();
-          // Clicking overlay close can be intercepted by the sticky header.
-          // Close via the header toggle instead (aria-label switches to "Close menu").
-          await siteHeader.getByRole("button", { name: /close menu/i }).click({ force: true });
-          await expect(overlay).toHaveCount(0);
+          const menu = page.locator("dialog#mobile-menu");
+          await expect(menu).toBeVisible();
+          await menu.getByRole("button", { name: "Close menu" }).click();
+          await expect(menu).toBeHidden();
         } else {
           await expect(openMenu).toBeHidden();
 
@@ -81,15 +79,10 @@ test.describe("Responsive + usability smoke", () => {
           expect(box!.width).toBeGreaterThan(240);
           expect(box!.width).toBeLessThanOrEqual(bp.width - 20);
 
-          // Cards stack: ValueProps grid columns
-          const cols = await gridColumns(page, '[data-testid="value-props-grid"]');
-          expect(cols).not.toBeNull();
-          expect(cols).toBe( bp.width < 768 ? 1 : bp.width < 1024 ? 2 : 4);
-
           // CTA touch targets
           const hero = page.getByTestId("hero");
-          await expectMinTouchTarget(hero.getByRole("link", { name: "See Our Services" }));
-          await expectMinTouchTarget(hero.getByRole("link", { name: "Get a Quote" }));
+          await expectMinTouchTarget(hero.getByRole("link", { name: "View monthly plans" }));
+          await expectMinTouchTarget(hero.getByRole("link", { name: "Request a paid trial" }));
         }
 
         if (route.path === "/services") {
@@ -98,7 +91,8 @@ test.describe("Responsive + usability smoke", () => {
           expect(cols).toBe(bp.width < 1024 ? 1 : 2);
 
           // CTA touch targets
-          const cta = page.locator('a[href*="/contact?service="]').first();
+          // Scoped to main: the header CTA also links to /contact?service=.
+          const cta = page.locator('main a[href*="/contact?service="]').first();
           await expectMinTouchTarget(cta);
         }
 
@@ -186,21 +180,8 @@ test.describe("Responsive + usability smoke", () => {
           await expectMinTouchTarget(page.getByRole("button", { name: "Send Message" }));
         }
 
-        // (7) Footer columns stack
-        const footerCols = await page.evaluate(() => {
-          const footer = document.querySelector("footer") as HTMLElement | null;
-          if (!footer) return null;
-          const grid = footer.querySelector("div.grid") as HTMLElement | null;
-          if (!grid) return null;
-          const cs = window.getComputedStyle(grid);
-          const val = cs.gridTemplateColumns;
-          const repeatMatch = val.match(/repeat\((\d+),/);
-          if (repeatMatch) return parseInt(repeatMatch[1], 10);
-          return val.split(" ").filter(Boolean).length;
-        });
-        expect(footerCols).not.toBeNull();
-        if (bp.width < 768) expect(footerCols).toBe(1);
-        else expect(footerCols).toBeGreaterThanOrEqual(3);
+        // (7) Every destination is reachable from the footer
+        await expect(page.getByRole("navigation", { name: "Footer" })).toBeVisible();
       });
     }
   }

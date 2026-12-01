@@ -98,39 +98,26 @@ test.describe("CTA hover visibility", () => {
     { name: "Desktop", width: 1440, height: 900 },
   ];
 
-  test("Home hero CTAs are readable on hover (all breakpoints)", async ({
-    page,
-  }) => {
+  test("Home CTAs are readable on hover (all breakpoints)", async ({ page }) => {
     for (const bp of breakpoints) {
       await page.setViewportSize({ width: bp.width, height: bp.height });
       await page.goto("/", { waitUntil: "domcontentloaded" });
 
       const hero = page.getByTestId("hero");
-      const seeServices = hero.getByRole("link", { name: "See Our Services" });
-      const getQuote = hero.getByRole("link", { name: "Get a Quote" });
+      const plans = hero.getByRole("link", { name: "View monthly plans" });
+      const trial = hero.getByRole("link", { name: "Request a paid trial" });
+      const closingTrial = page.getByRole("link", { name: "Request a paid trial" }).last();
 
-      await expect(seeServices).toBeVisible();
-      await expect(getQuote).toBeVisible();
-
-      // eslint-disable-next-line no-await-in-loop
-      await assertCtaHoverReadable(seeServices);
-      // eslint-disable-next-line no-await-in-loop
-      await assertCtaHoverReadable(getQuote);
-    }
-  });
-
-  test("Home CTA section button is readable on hover (all breakpoints)", async ({
-    page,
-  }) => {
-    for (const bp of breakpoints) {
-      await page.setViewportSize({ width: bp.width, height: bp.height });
-      await page.goto("/", { waitUntil: "domcontentloaded" });
-
-      const cta = page.getByRole("link", { name: "Contact VirtuALL NP" });
-      await expect(cta).toBeVisible();
+      await expect(plans).toBeVisible();
+      await expect(trial).toBeVisible();
+      await expect(closingTrial).toBeVisible();
 
       // eslint-disable-next-line no-await-in-loop
-      await assertCtaHoverReadable(cta);
+      await assertCtaHoverReadable(plans);
+      // eslint-disable-next-line no-await-in-loop
+      await assertCtaHoverReadable(trial);
+      // eslint-disable-next-line no-await-in-loop
+      await assertCtaHoverReadable(closingTrial);
     }
   });
 
@@ -167,7 +154,8 @@ test.describe("CTA hover visibility", () => {
       await page.setViewportSize({ width: bp.width, height: bp.height });
       await page.goto("/services", { waitUntil: "domcontentloaded" });
 
-      const ctas = page.locator('a[href*="/contact?service="]');
+      // Scoped to main: the header CTA also links to /contact?service=.
+      const ctas = page.locator('main a[href*="/contact?service="]');
       const count = await ctas.count();
       expect(count).toBeGreaterThan(0);
 
